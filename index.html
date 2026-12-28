@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成發網站｜演示版</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .empty-canvas {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- 網站標誌 -->
+      <button
+        type="button"
+        data-tab-target="home"
+        class="flex items-center gap-2.5 text-left group shrink-0"
+      >
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition-colors">
+          <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-sm font-bold tracking-tight text-slate-900">成發網站</span>
+          <span class="block text-[11px] font-medium text-slate-500">Demo 演示版</span>
+        </div>
+      </button>
+
+      <!-- 桌面版分頁導覽 -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="主要導覽">
+        <button type="button" data-tab-target="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          首頁
+        </button>
+        <button type="button" data-tab-target="project" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          專題
+        </button>
+        <button type="button" data-tab-target="class" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          班級介紹
+        </button>
+        <button type="button" data-tab-target="characters" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          電影人物介紹
+        </button>
+        <button type="button" data-tab-target="quiz" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+          問答遊戲
+        </button>
+      </nav>
+
+      <!-- 手機版選單按鈕 -->
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        aria-label="切換導覽選單"
+        aria-expanded="false"
+        class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+      >
+        <i data-lucide="menu" id="menuIconOpen" class="w-5 h-5"></i>
+        <i data-lucide="x" id="menuIconClose" class="w-5 h-5 hidden"></i>
+      </button>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <button type="button" data-tab-target="home" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+        首頁
+      </button>
+      <button type="button" data-tab-target="project" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+        專題
+      </button>
+      <button type="button" data-tab-target="class" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+        班級介紹
+      </button>
+      <button type="button" data-tab-target="characters" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+        電影人物介紹
+      </button>
+      <button type="button" data-tab-target="quiz" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+        <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+        問答遊戲
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容區域 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 1. 首頁 -->
+    <section id="panel-home" class="tab-panel active">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4 border border-indigo-100">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+          網站架構演示版
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">
+          成果發表會網站
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          請從上方分頁或下方卡片選擇要瀏覽的區塊，目前各分頁內容已保留空白以便後續填入資料。
+        </p>
+      </div>
+
+      <!-- 四大入口卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button
+          type="button"
+          data-tab-target="project"
+          class="group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between min-h-[180px]"
+        >
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-lg font-semibold text-slate-900 mb-1.5">專題</h2>
+            <p class="text-xs text-slate-500">預留空白分頁</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 mt-4 group-hover:translate-x-0.5 transition-transform">
+            前往分頁 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-tab-target="class"
+          class="group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between min-h-[180px]"
+        >
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-lg font-semibold text-slate-900 mb-1.5">班級介紹</h2>
+            <p class="text-xs text-slate-500">預留空白分頁</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 mt-4 group-hover:translate-x-0.5 transition-transform">
+            前往分頁 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-tab-target="characters"
+          class="group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between min-h-[180px]"
+        >
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <i data-lucide="clapperboard" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-lg font-semibold text-slate-900 mb-1.5">電影人物介紹</h2>
+            <p class="text-xs text-slate-500">預留空白分頁</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 mt-4 group-hover:translate-x-0.5 transition-transform">
+            前往分頁 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-tab-target="quiz"
+          class="group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between min-h-[180px]"
+        >
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+              <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-lg font-semibold text-slate-900 mb-1.5">問答遊戲</h2>
+            <p class="text-xs text-slate-500">預留空白分頁</p>
+          </div>
+          <span class="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 mt-4 group-hover:translate-x-0.5 transition-transform">
+            前往分頁 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 專題（空白） -->
+    <section id="panel-project" class="tab-panel">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">專題</h1>
+          <p class="text-sm text-slate-500 mt-1">此分頁目前為空白狀態</p>
+        </div>
+        <button type="button" data-tab-target="home" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
+        </button>
+      </div>
+      <div class="empty-canvas bg-white border-2 border-dashed border-slate-300 rounded-2xl min-h-[420px] flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+          <i data-lucide="file-text" class="w-6 h-6"></i>
+        </div>
+        <p class="text-sm font-medium text-slate-600">專題內容區（空白）</p>
+      </div>
+    </section>
+
+    <!-- 3. 班級介紹（空白） -->
+    <section id="panel-class" class="tab-panel">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">班級介紹</h1>
+          <p class="text-sm text-slate-500 mt-1">此分頁目前為空白狀態</p>
+        </div>
+        <button type="button" data-tab-target="home" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
+        </button>
+      </div>
+      <div class="empty-canvas bg-white border-2 border-dashed border-slate-300 rounded-2xl min-h-[420px] flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+          <i data-lucide="users" class="w-6 h-6"></i>
+        </div>
+        <p class="text-sm font-medium text-slate-600">班級介紹內容區（空白）</p>
+      </div>
+    </section>
+
+    <!-- 4. 電影人物介紹（空白） -->
+    <section id="panel-characters" class="tab-panel">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">電影人物介紹</h1>
+          <p class="text-sm text-slate-500 mt-1">此分頁目前為空白狀態</p>
+        </div>
+        <button type="button" data-tab-target="home" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
+        </button>
+      </div>
+      <div class="empty-canvas bg-white border-2 border-dashed border-slate-300 rounded-2xl min-h-[420px] flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+          <i data-lucide="clapperboard" class="w-6 h-6"></i>
+        </div>
+        <p class="text-sm font-medium text-slate-600">電影人物介紹內容區（空白）</p>
+      </div>
+    </section>
+
+    <!-- 5. 問答遊戲（空白） -->
+    <section id="panel-quiz" class="tab-panel">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">問答遊戲</h1>
+          <p class="text-sm text-slate-500 mt-1">此分頁目前為空白狀態</p>
+        </div>
+        <button type="button" data-tab-target="home" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
+        </button>
+      </div>
+      <div class="empty-canvas bg-white border-2 border-dashed border-slate-300 rounded-2xl min-h-[420px] flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+          <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+        </div>
+        <p class="text-sm font-medium text-slate-600">問答遊戲內容區（空白）</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>成發網站演示版</span>
+      <span>HTML / Tailwind CSS 單檔架構</span>
+    </div>
+  </footer>
+
+  <script>
+    const validTabs = ['home', 'project', 'class', 'characters', 'quiz'];
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function setActiveTab(tabId) {
+      const target = validTabs.includes(tabId) ? tabId : 'home';
+
+      // 切換內容面板
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `panel-${target}`);
+      });
+
+      // 更新桌面版導覽樣式
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isActive = link.dataset.tabTarget === target;
+        link.classList.toggle('bg-indigo-50', isActive);
+        link.classList.toggle('text-indigo-700', isActive);
+        link.classList.toggle('text-slate-600', !isActive);
+        link.classList.toggle('hover:bg-slate-100', !isActive);
+        link.classList.toggle('hover:text-slate-900', !isActive);
+        link.setAttribute('aria-current', isActive ? 'page' : 'false');
+      });
+
+      // 更新手機版導覽樣式
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        const isActive = link.dataset.tabTarget === target;
+        link.classList.toggle('bg-indigo-50', isActive);
+        link.classList.toggle('text-indigo-700', isActive);
+        link.classList.toggle('text-slate-700', !isActive);
+        link.classList.toggle('hover:bg-slate-50', !isActive);
+      });
+
+      // 關閉手機版選單
+      closeMobileMenu();
+
+      // 更新網址 hash（方便書籤與重新整理保留分頁）
+      if (window.location.hash !== `#${target}`) {
+        try {
+          window.history.replaceState(null, '', `#${target}`);
+        } catch (err) {
+          // 忽略受限環境的 history 限制
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    // 綁定所有切換分頁按鈕
+    document.querySelectorAll('[data-tab-target]').forEach((el) => {
+      el.addEventListener('click', () => {
+        setActiveTab(el.dataset.tabTarget);
+      });
+    });
+
+    // 綁定手機選單開關
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // 監聽 hash 變化
+    window.addEventListener('hashchange', () => {
+      const hashTab = window.location.hash.replace('#', '');
+      setActiveTab(hashTab);
+    });
+
+    // 初始化 Lucide 圖示與預設分頁
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+    const initialTab = window.location.hash.replace('#', '') || 'home';
+    setActiveTab(initialTab);
+  </script>
+</body>
+</html>
